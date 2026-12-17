@@ -1,22 +1,202 @@
-h1 {
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    color: #878684; 
-}
-body {
-    background-color: azure;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
 
+:root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-muted: #F1F5F9;
+    --ink: #0F172A;
+    --ink-muted: #475569;
+    --primary: #4F46E5;
+    --primary-hover: #4338CA;
+    --border: #E2E8F0;
 }
-main{
-    border:3px black solid;
-    margin: 3px;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
-.live{
-    border:3px black solid;
-    margin: 3px;
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    line-height: 1.65;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 20px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
 }
-.aktualnosci{
-    border:3px black solid;
-    margin: 3px;
+
+h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
 }
-.prycisk { position: sticky; top: 0;
-          background: #8b5cf6; color: #940e0e; padding: 8px; }
+
+h1 center,
+small center {
+    display: block;
+    text-align: center;
+}
+
+small {
+    display: block;
+    font-size: 1rem;
+    color: var(--ink-muted);
+    margin-top: -18px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+#formularz,
+.aktualnosci,
+.live {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+}
+
+#formularz {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
+}
+
+#formularz br {
+    display: none;
+}
+
+#formularz p {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+#formularz label {
+    display: block;
+    width: 100%;
+}
+
+#imie,
+#opis {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.975rem;
+    color: var(--ink);
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+#imie:focus,
+#opis:focus {
+    outline: none;
+    background-color: var(--surface);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+#opis {
+    resize: vertical;
+    min-height: 112px;
+}
+
+#formularz button[type="submit"] {
+    align-self: flex-end;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    background-color: var(--primary);
+    border: none;
+    border-radius: 999px;
+    padding: 11px 28px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+#formularz button[type="submit"]:hover {
+    background-color: var(--primary-hover);
+}
+
+#formularz button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+.aktualnosci {
+    background-color: var(--surface-muted);
+    border: none;
+}
+
+.aktualnosci h2 {
+    margin-bottom: 6px;
+}
+
+.aktualnosci p {
+    color: var(--ink-muted);
+}
+
+.live {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.live h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.live h2::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--primary);
+}
+
+.live > div {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.live > div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.live > div h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.live > div p {
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+}

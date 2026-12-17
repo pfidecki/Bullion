@@ -42,7 +42,6 @@ function zamienNaTekstHTML(tresc) {
         .replaceAll('>', '&gt;');
 }
 
-// Strona główna
 app.get(['/', '/index.html'], (req, res) => {
     const strona = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 
@@ -63,7 +62,6 @@ app.get('/script.js', (req, res) => {
     res.sendFile(path.join(__dirname, 'script.js'));
 });
 
-// Panel administratora
 app.get('/admin', (req, res) => {
     res.set('Cache-Control', 'no-store');
 
@@ -71,7 +69,6 @@ app.get('/admin', (req, res) => {
     res.sendFile(path.join(__dirname, 'admin', plik));
 });
 
-// Logowanie
 app.post('/admin/login', (req, res) => {
     if (req.body?.login !== login || req.body?.haslo !== haslo) {
         return res.status(401).send('Niepoprawny login lub hasło.');
@@ -87,7 +84,6 @@ app.post('/admin/login', (req, res) => {
     });
 });
 
-// Dodawanie aktualności
 app.post('/admin/aktualnosci', (req, res) => {
     if (!req.session.admin) {
         return res.sendStatus(403);
@@ -108,7 +104,6 @@ app.post('/admin/aktualnosci', (req, res) => {
     res.redirect(303, '/');
 });
 
-// Wylogowanie
 app.post('/admin/logout', (req, res) => {
     req.session.destroy(err => {
         if (err) {
