@@ -9,10 +9,37 @@ Przykłady:
 
 Projekt jest realizowany przez najwieksze zmysły, najwwybitniejszych uczniów.
 
-## Uruchomienie
+## Uruchomienie Bulliona i logowanie do panelu
 
-1. Pobierz lub sklonuj repozytorium.
-2. Otwórz plik `index.html` w przeglądarce, np. klikając go dwukrotnie w folderze projektu.
-3. Wpisz imię i nazwisko oraz opis, a potem kliknij **Opublikuj**. Ogłoszenie pojawi się w sekcji **Live**.
+1. Zainstaluj Node.js w wersji 20.6 lub nowszej.
+2. Pobierz repozytorium i otwórz folder Bullion w VS Code.
+3. Zainstaluj zależności w terminalu PowerShell.
 
-Do uruchomienia wystarczy przeglądarka z obsługą JavaScript. Ogłoszenia znikają po odświeżeniu strony.
+   ```powershell
+   npm.cmd install
+   ```
+
+4. W folderze obok `server.js` utwórz plik `.env`.
+
+   ```env
+   ADMIN_LOGIN=admin@example.com
+   ADMIN_PASSWORD="wstaw-tutaj-haslo"
+   ```
+
+   Ustaw własny login i hasło do lokalnej kopii. Plik `.env` jest
+   ignorowany przez Git i każdy tworzy go u siebie.
+
+5. Uruchom serwer.
+
+   ```powershell
+   node --env-file=.env server.js
+   ```
+
+6. Otwórz [stronę główną](http://localhost:3000/) albo
+   [panel administratora](http://localhost:3000/admin).
+   Do panelu wpisz dane ustawione w `.env`.
+
+Po zalogowaniu możesz publikować wpisy w sekcji „Aktualności TTC”.
+Wpisy zapisują się w lokalnym pliku `aktualnosci.json`.
+
+

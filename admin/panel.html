@@ -1,23 +1,28 @@
 <!DOCTYPE html>
 <html lang="pl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bullion - Administrator</title>
-    <link rel="stylesheet" href="../style.css">
+    <title>Bullion – Panel administratora</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
     <h1>Panel administratora</h1>
 
-    <p>Zalogowano pomyślnie!</p>
+    <form action="/admin/aktualnosci" method="post">
+        <h2>Dodaj aktualność TTC</h2>
 
-    <form action="/admin/logout" method="POST">
+        <label for="tresc">Treść aktualności</label><br>
+        <textarea id="tresc" name="tresc" rows="5" cols="40"
+            maxlength="2000" required></textarea><br>
+
+        <button type="submit">Opublikuj</button>
+    </form>
+
+    <form action="/admin/logout" method="post">
         <button type="submit">Wyloguj</button>
     </form>
 
     <a href="/">Strona główna</a>
-
 </body>
 </html>
