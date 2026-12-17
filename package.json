@@ -1,0 +1,25 @@
+{
+  "name": "bullion",
+  "version": "1.0.0",
+  "description": "Bullion (Bulletin Board) - to projekt na lekcję, który pozwala ucznią tworzyć publiczne ogłoszenia w celu spotkania się.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pfidecki/Bullion.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/pfidecki/Bullion/issues"
+  },
+  "homepage": "https://github.com/pfidecki/Bullion#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  }
+}
