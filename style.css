@@ -45,7 +45,12 @@ h1 {
     color: var(--ink);
     text-align: center;
 }
-
+.logo {
+    display: block;
+    margin: 0 auto 16px;
+    max-width: 200px;
+    height: auto;   
+}
 h1 center,
 small center {
     display: block;
